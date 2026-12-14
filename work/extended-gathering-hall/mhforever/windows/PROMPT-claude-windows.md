@@ -1,9 +1,10 @@
-# Relais Windows · 0033
+# Relais Windows · 0034
 
-Compiler `fb82e4a` depuis `hall-departure-research`, puis suivre LISEZMOI.md avec `-NoGroup`
-sur des copies de sauvegardes. Commencer par le départ et le retour en duo, puis essayer à quatre.
+Compiler `61f8da0` depuis `hall-board-fixes`. Suivre LISEZMOI.md avec `-NoGroup` sur des copies
+de sauvegardes. Rejouer aussi le scénario du quatrième hôte sans `-NoGroup` pour vérifier
+le mode de Dexter dans EXTHA11S.
 
-Sous Linux, les deux chasseurs ont chargé le même camp puis sont redevenus figurants après abandon.
-Les 56 tests automatisés passent. Le correctif conserve les places pendant les accusés de départ.
-Voir DEPARTURE.md pour les messages observés. Relever les lignes [hub], [hub-net] et [board]
-des deux clients, avec le résultat en jeu. Garder les données et les sauvegardes sur le PC de test.
+Le tableau affiche jusqu’à trois hôtes par page. Fermer puis rouvrir le tableau pour voir la page
+suivante. Vérifier le détail et l’inscription sur le quatrième hôte, puis les passages prêt,
+non prêt et prêt. Relever les lignes [board], [departure] et [hub-net]. Garder les données et les
+sauvegardes sur le PC de test.

@@ -48,3 +48,17 @@ participants retenus se voient avant que le jeu envoie `67/04`. L’annulation, 
 un membre non prêt et deux départs simultanés doivent être exercés avant d’étendre le changement.
 
 Les captures brutes restent locales. Les tailles ci-dessus incluent l’en-tête de 24 octets.
+
+## Statut de préparation chez l’hôte
+
+Le mode d’essai `--hall-no-group` mesure aussi la préparation à partir de MHFX P. L’hôte
+lit uniquement les annonces des chasseurs à qui il a donné une place. Les annonces hors équipe
+ne comptent pas. Une absence de mise à jour depuis deux secondes est indiquée comme inconnue.
+Le journal `[departure]` affiche chaque changement, puis le statut gelé par l’hôte à la
+confirmation du départ pour chaque destination de `67/04`. Les retransmissions utilisent ainsi
+le même état pendant la transition vers la chasse.
+
+Cette mesure permet de comparer le statut transporté par MHForever et les décisions du jeu.
+Pour l’instant, le jeu pilote encore la préparation et la composition de la partie. Il reste à
+piloter la préparation dans le hall et à retarder le moment où les sièges deviennent des pairs
+natifs.

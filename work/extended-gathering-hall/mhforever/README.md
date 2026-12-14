@@ -22,6 +22,12 @@ La série de patches ci-dessous couvre la référence 0031.
 La branche `hall-departure-research` documente la préparation et le départ, avec un correctif
 validé en duo sous Linux. Voir [Départ en quête](DEPARTURE.md) et le [kit Windows 0033](windows/LISEZMOI.md).
 
+## Tableau corrigé et préparation
+
+Le kit 0034 suit la branche `hall-board-fixes`. Il applique les [correctifs du tableau](NO_GROUP.md)
+au mode de Dexter et ajoute les traces de [préparation chez l’hôte](DEPARTURE.md).
+Le [guide Windows](windows/LISEZMOI.md) contient les essais de régression.
+
 ## Contenu
 
 | Patch | Ce qu'il fait |

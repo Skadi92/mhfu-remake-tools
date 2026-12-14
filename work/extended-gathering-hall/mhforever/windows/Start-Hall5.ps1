@@ -1,5 +1,5 @@
 ﻿<#
-  Lance N instances de MHForever (version hub-research) avec --hall-hub, chacune avec sa propre carte mémoire,
+  Lance N instances de MHForever (version hub-research) avec --extended-halls, chacune avec sa propre carte mémoire,
   son propre nom et sa propre adresse MAC, pour tester le hall à 5 joueurs sur un seul PC.
 
   Exemple :
@@ -63,7 +63,7 @@ if (-not (Test-Path $macFile)) {
 $macPrefix = (Get-Content $macFile).Trim()
 
 $gameDir = Split-Path -Parent (Resolve-Path $Game)
-$hallMode = if ($NoGroup) { "--hall-no-group" } else { "--hall-hub" }
+$hallMode = if ($NoGroup) { "--hall-no-group" } else { "--extended-halls" }
 $pids = @()
 for ($n = 1; $n -le $Count; $n++) {
     $inst = Join-Path $Root "inst$n"

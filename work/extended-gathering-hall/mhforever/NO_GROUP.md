@@ -8,6 +8,17 @@ Le client MHForever `6be8d42` est le premier build combiné.
 - `--hall-no-group` active le tableau expérimental dans `NGHA1101`. Une option `--adhoc-room`
   permet d’utiliser un autre salon privé. Tous les clients du test doivent utiliser le même mode.
 
+## Correctifs sur la branche hall-board-fixes
+
+Cette branche reprend la PR de Dexter à `c694e80` et le départ corrigé de la version 0033.
+Le relais du tableau est utilisé également avec `--extended-halls`. La liste et le détail
+portent sur la même page, y compris si la dernière page contient moins de trois hôtes.
+La consultation ne consomme aucune place dans l’équipe de l’hôte.
+
+La file de datagrammes injectés dans PDP a été supprimée. Le relais utilise une file bornée
+dédiée à la lecture du tableau dans le hall. Elle expire après une seconde et se vide à la
+fermeture du tableau ou à la sortie du hall.
+
 ## Consultation et inscription
 
 À l’ouverture avec □, le client sélectionne jusqu’à trois hôtes annoncés avec MHFX Q. Fermer puis

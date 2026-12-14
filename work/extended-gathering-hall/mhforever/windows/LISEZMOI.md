@@ -1,6 +1,6 @@
-# Hall étendu · 0033 · Préparation et départ
+# Hall étendu · 0034 · Tableau et préparation
 
-MHForever 0.16.0, branche hall-departure-research, révision fb82e4a, MHFU Europe ULES01213 v1.01.
+MHForever 0.16.0, branche hall-board-fixes, révision 61f8da0, MHFU Europe ULES01213 v1.01.
 Le kit compile une copie privée du jeu sous Windows. Il laisse le dépôt et la release d’origine intacts.
 Conserver le binaire sur le PC de test.
 
@@ -12,8 +12,8 @@ $iso = 'E:\MHFU\disc.iso'
 $elf = "$env:APPDATA\MHForever\games\ULES01213\executable.elf"
 $save = 'E:\MHFU\ULES01213'
 .\Build-Hall.ps1 -Iso $iso -Exe $elf -ReleaseApp 'C:\mhf\MHForever-0.16.0\app'
-$game = "$env:LOCALAPPDATA\MHForever-builds\hall-fb82e4a\app\mhfu.exe"
-$lab = "$env:LOCALAPPDATA\MHForever-departure-0033"
+$game = "$env:LOCALAPPDATA\MHForever-builds\hall-61f8da0\app\mhfu.exe"
+$lab = "$env:LOCALAPPDATA\MHForever-board-0034"
 .\Start-Hall5.ps1 -Game $game -Iso $iso -Exe $elf -Save $save -Count 5 -NoGroup -Root $lab
 # En fin de test
 .\Start-Hall5.ps1 -Root $lab -Stop
@@ -32,6 +32,8 @@ instances avant de lancer les nouvelles. Pour arrêter cette session, lancer `.\
    Sur A, presser □ et vérifier que le jeu signale que B manque. Choisir Non.
 3. Refaire la préparation sur B. Confirmer le départ sur A. Les deux clients doivent
    charger le même camp et se voir. Vérifier `[hub] keeping quest seats` chez B.
+   Chez A, relever les lignes `[departure]` pendant que B se déclare prêt, annule, puis se
+   déclare prêt à nouveau. Au départ, vérifier le statut associé à la destination de `67/04`.
 4. Abandonner sur les deux clients et répondre Non à la sauvegarde. Les deux chasseurs
    doivent redevenir figurants dans le hall. Vérifier `[hub] back in the hall`.
 5. Refaire le départ avec une équipe de quatre. Relever les erreurs éventuelles et leur moment.
@@ -39,7 +41,9 @@ instances avant de lancer les nouvelles. Pour arrêter cette session, lancer `.\
 ## Parcours à vérifier
 
 Le lanceur utilise socom.cc par défaut. Choisir le même hall sur toutes les instances.
-Le mode `-NoGroup` place les clients dans le salon expérimental `NGHA1101`.
+Le mode `-NoGroup` place les clients dans le salon expérimental `NGHA1101` et active les traces
+de préparation. Pour vérifier le mode de Dexter, refaire le cas du quatrième hôte sans `-NoGroup`.
+Les clients utiliseront alors `EXTHA11S` avec le même relais du tableau.
 
 1. A poste une quête à quatre places. B, C, D et E s’approchent ensemble du tableau puis pressent □.
    Contrôler que les quatre voient la même fiche et qu’aucun message d’entrée ou de sortie ne s’affiche.
@@ -87,7 +91,7 @@ au tableau et rester dans le hall. Essayer Guild Card → Give, sélectionner av
 Vérifier Card List chez le destinataire. Refaire le test entre figurants en dehors de toute quête. Ce test ne nécessite aucun don de Felyne.
 
 ```powershell
-$cards = "$env:LOCALAPPDATA\MHForever-cartes-0033"
+$cards = "$env:LOCALAPPDATA\MHForever-cartes-0034"
 .\Start-Hall5.ps1 -Game $game -Iso $iso -Exe $elf -Save $save -SecondSave 'E:\Autre\ULES01213' -Count 2 -NoGroup -Root $cards
 # Après le test
 .\Start-Hall5.ps1 -Root $cards -Stop
