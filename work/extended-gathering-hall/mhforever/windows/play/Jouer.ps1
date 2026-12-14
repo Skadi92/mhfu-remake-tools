@@ -1,0 +1,123 @@
+[CmdletBinding()]
+param(
+    [switch]$Configurer,
+    [switch]$ConfigurerSeulement,
+    [string]$Game,
+    [string]$Iso,
+    [string]$Exe,
+    [string]$Memstick,
+    [string]$Server,
+    [ValidatePattern('^[0-9A-HJ-KM-NP-TV-Z]{8}$')]
+    [string]$RoomCode
+)
+
+$ErrorActionPreference = 'Stop'
+$revision = 'd8f9a6e'
+$settingsDir = Join-Path $env:LOCALAPPDATA 'MHForever-Hall-Play'
+$settingsFile = Join-Path $settingsDir 'settings.json'
+$launcherData = if ($env:MHF_DATA_DIR) { $env:MHF_DATA_DIR } else { Join-Path $env:APPDATA 'MHForever' }
+
+function Select-LocalFile([string]$Path, [string]$Title, [string]$Filter) {
+    if ($Path) {
+        if (!(Test-Path -LiteralPath $Path -PathType Leaf)) { throw "Fichier introuvable - $Path" }
+        return (Resolve-Path -LiteralPath $Path).Path
+    }
+
+    Add-Type -AssemblyName System.Windows.Forms
+    $dialog = New-Object System.Windows.Forms.OpenFileDialog
+    try {
+        $dialog.Title = $Title
+        $dialog.Filter = $Filter
+        if ($dialog.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) {
+            throw 'Configuration annulee.'
+        }
+        return $dialog.FileName
+    } finally {
+        $dialog.Dispose()
+    }
+}
+
+$previous = if (Test-Path -LiteralPath $settingsFile -PathType Leaf) {
+    Get-Content -LiteralPath $settingsFile -Raw | ConvertFrom-Json
+}
+if ($Configurer -or !$previous -or $previous.Revision -ne $revision -or $PSBoundParameters.Count) {
+    if (!$Game) { $Game = $previous.Game }
+    if (!$Game) {
+        $builtGame = Join-Path $env:LOCALAPPDATA "MHForever-builds\hall-$revision\app\mhfu.exe"
+        if (Test-Path -LiteralPath $builtGame -PathType Leaf) { $Game = $builtGame }
+    }
+    if (!$Exe) { $Exe = $previous.Exe }
+    if (!$Exe) {
+        $prepared = Join-Path $launcherData 'games\ULES01213\executable.elf'
+        if (Test-Path -LiteralPath $prepared -PathType Leaf) { $Exe = $prepared }
+    }
+    if (!$Iso) {
+        if (!$Configurer) { $Iso = $previous.Iso }
+        $installedImage = Join-Path $launcherData 'games\ULES01213\image.iso'
+        if (!$Iso -and !$Configurer -and (Test-Path -LiteralPath $installedImage -PathType Leaf)) { $Iso = $installedImage }
+    }
+    if (!$Memstick) { $Memstick = $previous.Memstick }
+    if (!$Memstick) {
+        $launcherSettings = Join-Path $launcherData 'launcher.json'
+        $saves = if (Test-Path -LiteralPath $launcherSettings -PathType Leaf) {
+            (Get-Content -LiteralPath $launcherSettings -Raw | ConvertFrom-Json).savesFolder
+        }
+        if (!$saves) { $saves = $env:MHF_SAVES_DIR }
+        if (!$saves) {
+            $documents = [Environment]::GetFolderPath('MyDocuments')
+            $saves = if ($documents) { Join-Path $documents 'MHForever\saves' } else { Join-Path $launcherData 'saves' }
+        }
+        $Memstick = Join-Path $saves 'ULES01213'
+    }
+    if (!$Server) { $Server = if ($previous.Server) { $previous.Server } else { 'socom.cc' } }
+    if (!$PSBoundParameters.ContainsKey('RoomCode')) { $RoomCode = $previous.RoomCode }
+
+    $mac = $previous.Mac
+    if (!$mac) {
+        $bytes = [Guid]::NewGuid().ToByteArray()[0..4]
+        $mac = '02:' + (($bytes | ForEach-Object { '{0:X2}' -f $_ }) -join ':')
+    }
+    $settings = [ordered]@{
+        Revision = $revision
+        Game = Select-LocalFile $Game 'Choisir le mhfu.exe de MHForever Hall 0037' 'MHForever|mhfu.exe'
+        Iso = Select-LocalFile $Iso 'Choisir le disque MHFU Europe v1.01' 'Image ISO|*.iso'
+        Exe = Select-LocalFile $Exe 'Choisir executable.elf prepare par MHForever' 'Executable PSP|*.elf'
+        Memstick = [IO.Path]::GetFullPath($Memstick)
+        Server = $Server
+        RoomCode = $RoomCode
+        Mac = $mac
+    }
+    New-Item -ItemType Directory -Path $settingsDir -Force | Out-Null
+    $settings | ConvertTo-Json | Set-Content -LiteralPath $settingsFile -Encoding UTF8
+} else {
+    $settings = $previous
+}
+if ($ConfigurerSeulement) {
+    Write-Host "Configuration enregistree - $settingsFile"
+    return
+}
+
+foreach ($path in @($settings.Game, $settings.Iso, $settings.Exe)) {
+    if (!(Test-Path -LiteralPath $path -PathType Leaf)) {
+        throw "Fichier introuvable - $path. Relancer Jouer.cmd avec les nouveaux chemins."
+    }
+}
+New-Item -ItemType Directory -Path $settings.Memstick -Force | Out-Null
+
+# Use the same hall and quest behavior as the validated revision.
+$gameArgs = @(
+    '--iso', $settings.Iso, '--exe', $settings.Exe, '--memstick', $settings.Memstick,
+    '--window', '--fullscreen', '--scale', '3', '--hall-no-group', '--hall-felyne-meal',
+    '--adhoc-server', $settings.Server, '--adhoc-mac', $settings.Mac
+)
+if ($settings.RoomCode) { $gameArgs += @('--adhoc-room', $settings.RoomCode) }
+foreach ($name in 'MHF_TRACE_ADHOC', 'MHF_HUB_TRACE', 'MHF_HUB_SEAT_PROBE') {
+    Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue
+}
+Push-Location -LiteralPath (Split-Path -Parent $settings.Game)
+try {
+    & $settings.Game @gameArgs
+    if ($LASTEXITCODE) { throw "Le jeu s'est termine avec le code $LASTEXITCODE." }
+} finally {
+    Pop-Location
+}

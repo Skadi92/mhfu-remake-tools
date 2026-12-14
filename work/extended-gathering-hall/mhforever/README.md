@@ -36,7 +36,10 @@ et le correctif des accusés de départ.
 
 ## Stabilité du tableau
 
-Le [kit Windows 0037](windows/LISEZMOI.md) suit la branche `hall-board-stability`.
+La version 0037 de la branche `hall-board-stability` a été validée à neuf sous Windows.
+Le [lanceur Windows pour jouer](windows/play/LISEZMOI.md) utilise le client 0037 compilé
+et les sauvegardes habituelles. Le [kit de diagnostic](windows/LISEZMOI.md) sert aux essais
+à neuf fenêtres.
 Consulter la [note sur les résultats Windows à neuf et les corrections](BOARD_STABILITY.md).
 
 ## Contenu

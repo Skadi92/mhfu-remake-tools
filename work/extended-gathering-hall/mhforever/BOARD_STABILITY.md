@@ -57,4 +57,5 @@ La révision `d8f9a6e` accepte les réponses de un à quatre membres et vérifie
 leur taille correspond au nombre annoncé. Sur la même quête des Monts enneigés,
 le visiteur 0036 a vu l’erreur, puis le visiteur corrigé a vu la fiche à 2/4 et
 s’est inscrit à la première confirmation (résultat natif 0, code 0000).
-Sept tests ciblés passent. Le kit 0037 permet de refaire le scénario sous Windows.
+Sept tests ciblés passent. La personne qui a testé le kit 0037 à neuf sous Windows
+a confirmé que ses essais passent sans erreur.
