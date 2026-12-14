@@ -7,7 +7,7 @@ param(
     [string]$Root = "$env:LOCALAPPDATA\MHForever-builds"
 )
 $ErrorActionPreference = 'Stop'
-$revision = '6b07d90190bb0670abc9bf094e4619310c9a5943'
+$revision = '1b9171a91e28865ad2c5e5e8b58cf138374a702d'
 $isoPath = (Resolve-Path -LiteralPath $Iso).Path
 $elfPath = (Resolve-Path -LiteralPath $Exe).Path
 $app = (Resolve-Path -LiteralPath $ReleaseApp).Path
@@ -18,7 +18,7 @@ foreach ($tool in 'git','python','cmake','ctest','ninja','clang-cl') { Get-Comma
 New-Item -ItemType Directory -Path $base -Force | Out-Null
 Push-Location -LiteralPath $base
 try {
-    git clone --single-branch --branch hall-windows-nine --no-checkout https://github.com/Skadi92/MHForever.git src
+    git clone --single-branch --branch hall-board-stability --no-checkout https://github.com/Skadi92/MHForever.git src
     if ($LASTEXITCODE) { throw 'Clone failed' }
     Set-Location src
     git checkout --detach $revision

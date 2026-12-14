@@ -1,6 +1,6 @@
-# Hall étendu · 0035 · Neuf instances
+# Hall étendu · 0036 · Neuf instances
 
-Révision MHForever `6b07d90`, MHFU Europe ULES01213 v1.01. Ce kit compile le client sur
+Révision MHForever `1b9171a`, MHFU Europe ULES01213 v1.01. Ce kit compile le client sur
 le PC Windows à partir de ta copie du jeu et copie les ressources de la release MHForever 0.16.0.
 Il inclut le merge de Dexter, le tableau relayé par MHForever et le correctif des accusés de départ.
 L’équipe native se forme encore au moment de l’inscription.
@@ -15,12 +15,12 @@ $iso = 'E:\MHFU\disc.iso'
 $elf = "$env:APPDATA\MHForever\games\ULES01213\executable.elf"
 $save = 'E:\MHFU\ULES01213'
 .\Build-Hall.ps1 -Iso $iso -Exe $elf -ReleaseApp 'C:\mhf\MHForever-0.16.0\app'
-$game = "$env:LOCALAPPDATA\MHForever-builds\hall-6b07d90\app\mhfu.exe"
+$game = "$env:LOCALAPPDATA\MHForever-builds\hall-1b9171a\app\mhfu.exe"
 .\Start-Hall9.ps1 -Game $game -Iso $iso -Exe $elf -Save $save -NoGroup
 ```
 
 Le lanceur démarre neuf fenêtres à l’échelle 1 et 30 images/s avec trois secondes entre les démarrages.
-Les copies de sauvegardes et les journaux sont dans `%LOCALAPPDATA%\MHForever-hall9-0035\inst1`
+Les copies de sauvegardes et les journaux sont dans `%LOCALAPPDATA%\MHForever-hall9-0036\inst1`
 à `inst9`. Ferme les anciennes sessions avant un nouveau lancement. Pour arrêter celle-ci,
 utilise `.\Start-Hall9.ps1 -Stop`. Si tu utilises `-Root`, redonne le même chemin à l’arrêt.
 
@@ -34,11 +34,13 @@ Fais entrer les neuf fenêtres une par une dans le même Gathering Hall, par exe
 
 1. Attendre les huit autres modèles sur le client 9. Parcourir Player Info avec L/R et vérifier
    les pages de trois, trois et deux chasseurs.
-2. Sur les clients 1 à 4, poster chacun une quête. Sur le client 9, ouvrir le tableau avec □,
-   le refermer puis le rouvrir. Lire le détail de la quatrième quête avec × et la rejoindre.
-   Le journal `[hub-net]` doit montrer une liste de partenaires vide avant l’inscription.
-3. Sur les clients 5 à 8, lire la même fiche avant et après l’inscription du client 9.
-   La consultation ne doit pas consommer de place chez l’hôte.
+2. Sur les clients 1 à 4, poster chacun une quête. Sur les clients 5 à 9, ouvrir le tableau
+   avec □ après la quatrième publication. Relever les quatre titres et comparer les listes.
+   Fermer puis rouvrir pour vérifier que la page reste la même.
+3. Lire le détail de la quatrième quête avec × et la rejoindre sur le client 9 dès le premier
+   essai. Pour cinq quêtes ou plus, choisir la seconde page avec △ devant le tableau puis
+   l’ouvrir avec □. En cas d’échec, relever la ligne `[board] native join result` et le message
+   exact affiché. Essayer aussi une inscription après le refus d’une quête pleine.
 4. Mettre le client 9 prêt, annuler la préparation et le remettre prêt. Faire partir le
    quatrième hôte et son invité. Vérifier qu’ils se voient au camp, que les sept autres restent
    au hall et que les deux chasseurs redeviennent figurants après le retour.

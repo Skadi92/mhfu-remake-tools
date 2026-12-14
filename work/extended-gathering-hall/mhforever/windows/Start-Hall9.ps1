@@ -1,5 +1,5 @@
 ﻿<#
-  Lance N instances de MHForever (version hall-windows-nine) avec --extended-halls, chacune avec sa propre carte mémoire,
+  Lance N instances de MHForever (version hall-board-stability) avec --extended-halls, chacune avec sa propre carte mémoire,
   son propre nom et sa propre adresse MAC, pour tester le hall à 9 joueurs sur un seul PC.
 
   Exemple :
@@ -10,7 +10,7 @@
   Arrêter : .\Start-Hall9.ps1 -Stop
 #>
 param(
-    [string]$Game,                 # le mhfu.exe compilé depuis hall-windows-nine
+    [string]$Game,                 # le mhfu.exe compilé depuis hall-board-stability
     [string]$Iso,                  # l'ISO européenne ULES01213 v1.01
     [string]$Exe,                  # executable.elf préparé par le launcher officiel
     [string]$Save,                 # un dossier de sauvegarde ULES01213 (copié dans chaque instance)
@@ -20,7 +20,7 @@ param(
     [ValidatePattern('^[A-Za-z0-9]{8}$')]
     [string]$RoomCode,
     [int]$Scale = 1,
-    [string]$Root = "$env:LOCALAPPDATA\MHForever-hall9-0035",
+    [string]$Root = "$env:LOCALAPPDATA\MHForever-hall9-0036",
     [string]$SecondSave,          # sauvegarde distincte pour le client 2, dans un nouveau Root
     [switch]$NoGroup,             # tableau expérimental sans changement de partenaires
     [switch]$Stop

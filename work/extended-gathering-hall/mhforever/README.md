@@ -34,6 +34,11 @@ Le [kit Windows 0035](windows/LISEZMOI.md) compile `6b07d90` depuis `hall-window
 Le lanceur démarre neuf clients par défaut. Le kit inclut le merge de Dexter, le tableau relayé
 et le correctif des accusés de départ.
 
+## Stabilité du tableau
+
+Le [kit Windows 0036](windows/LISEZMOI.md) suit la branche `hall-board-stability`.
+Consulter la [note sur les résultats Windows à neuf et les corrections](BOARD_STABILITY.md).
+
 ## Contenu
 
 | Patch | Ce qu'il fait |
