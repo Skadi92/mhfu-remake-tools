@@ -1,0 +1,50 @@
+# Préparation et départ en quête
+
+Recherche sur MHFU Europe ULES01213 v1.01, à partir de la branche d’intégration `6be8d42`.
+Deux clients Linux dans le hall 22, sur un serveur ad hoc local, en mode `--hall-no-group`.
+Après inscription, les deux chasseurs rejoignent la porte à droite du tableau et du comptoir.
+L’invité presse □ pour terminer ses préparatifs, puis à nouveau □ et confirme pour les annuler.
+L’hôte presse □ devant la même porte pour examiner la confirmation de départ.
+
+## Séquence observée
+
+| Action | Paquet natif complet | Observation |
+| --- | --- | --- |
+| Inscription | `66/03` v1 puis v2, `66/08` et `66/0B` | L’invité est inscrit, son état de ligne devient `03`. |
+| Se déclarer prêt | `67/01` v1, 27 octets, puis v2, 24 octets | L’invité adresse la demande à l’hôte. Le dernier octet vaut `01`. L’invité passe à `04`. |
+| Annuler ses préparatifs | Même échange `67/01` | Le dernier octet de la demande vaut `00`. L’invité revient à `03`. L’hôte propose alors de partir malgré le membre non prêt. |
+| Départ confirmé | `67/06` v16, 25 octets, fin `02`, puis `67/08`, `67/02` et `67/04` | `67/04` transporte 412 octets avec en-tête et a été envoyé plusieurs fois à l’invité. |
+| Accusé de l’invité | `67/03` v16, 24 octets | L’invité répond vers l’hôte et passe à l’état `05` pendant la transition. |
+
+L’état de ligne indiqué est l’octet à `NetPlayerData + 0xBF`. L’hôte diffuse aussi `67/06` avec
+un octet `00` ou `01` après annulation ou confirmation de la préparation de l’invité. Le sens
+intégral des autres champs et la séquence avec deux ou trois invités restent à établir.
+
+## Régression reproduite sur 6be8d42
+
+L’état `05` ne figurait pas dans le test local qui reconnaît les états `03` et `04`.
+Après le premier `67/03`, l’invité annonçait donc sa sortie du groupe alors que le jeu retransmettait
+encore l’accusé. L’hôte retirait le pair de la liste des partenaires pendant que le serveur signalait
+toujours les deux connexions. L’hôte affichait une erreur de communication et l’invité restait
+sur « Preparing Quest ».
+
+## Vérification du correctif
+
+Sur `fb82e4a`, le client conserve l’inscription lorsque le jeu commence le départ par `67/06`
+côté hôte ou émet `67/03` vers l’hôte côté invité. Les changements de ligne pendant le chargement
+cessent de compter comme un abandon.
+
+Les deux joueurs ont chargé le camp et se voyaient en chasse. Après abandon sur les deux clients,
+ils sont revenus dans le même hall sans enregistrer. Les journaux ont confirmé l’effacement
+de l’état de quête et le retour des deux modèles en figurants. Les 56 tests Linux passent.
+Le groupe se forme encore au moment de l’inscription.
+
+## Prochain prototype sans groupe dans le hall
+
+L’inscription et la préparation sont deux états distincts. Un prototype peut conserver les places
+confirmées et les états prêt / non prêt dans MHForever, relayer les notifications de préparation,
+puis publier la visibilité native à l’approche du départ. Le départ doit attendre que tous les
+participants retenus se voient avant que le jeu envoie `67/04`. L’annulation, les départs avec
+un membre non prêt et deux départs simultanés doivent être exercés avant d’étendre le changement.
+
+Les captures brutes restent locales. Les tailles ci-dessus incluent l’en-tête de 24 octets.

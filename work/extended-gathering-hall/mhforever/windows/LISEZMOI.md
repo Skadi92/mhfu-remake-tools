@@ -1,6 +1,6 @@
-# Hall étendu · 0032 · Tableau sans groupe
+# Hall étendu · 0033 · Préparation et départ
 
-MHForever 0.16.0, branche hall-no-group-integration, révision 6be8d42, MHFU Europe ULES01213 v1.01.
+MHForever 0.16.0, branche hall-departure-research, révision fb82e4a, MHFU Europe ULES01213 v1.01.
 Le kit compile une copie privée du jeu sous Windows. Il laisse le dépôt et la release d’origine intacts.
 Conserver le binaire sur le PC de test.
 
@@ -12,8 +12,8 @@ $iso = 'E:\MHFU\disc.iso'
 $elf = "$env:APPDATA\MHForever\games\ULES01213\executable.elf"
 $save = 'E:\MHFU\ULES01213'
 .\Build-Hall.ps1 -Iso $iso -Exe $elf -ReleaseApp 'C:\mhf\MHForever-0.16.0\app'
-$game = "$env:LOCALAPPDATA\MHForever-builds\hall-6be8d42\app\mhfu.exe"
-$lab = "$env:LOCALAPPDATA\MHForever-board-0032"
+$game = "$env:LOCALAPPDATA\MHForever-builds\hall-fb82e4a\app\mhfu.exe"
+$lab = "$env:LOCALAPPDATA\MHForever-departure-0033"
 .\Start-Hall5.ps1 -Game $game -Iso $iso -Exe $elf -Save $save -Count 5 -NoGroup -Root $lab
 # En fin de test
 .\Start-Hall5.ps1 -Root $lab -Stop
@@ -24,6 +24,17 @@ le programme avec les ressources de la release. Pour une seconde compilation, ch
 avec `-Root` et adapter `$game`. Le lanceur utilise socom.cc par défaut, surchargeable avec `-Server`.
 Il réutilise les cartes mémoire de test dans `%LOCALAPPDATA%\MHForever-hall5`. Fermer les anciennes
 instances avant de lancer les nouvelles. Pour arrêter cette session, lancer `.\Start-Hall5.ps1 -Stop`.
+
+## Vérification prioritaire du départ
+
+1. A poste une quête et B la rejoint au tableau. Prendre la porte à droite du comptoir.
+2. Sur B, presser □ pour terminer les préparatifs, puis annuler cette préparation une fois.
+   Sur A, presser □ et vérifier que le jeu signale que B manque. Choisir Non.
+3. Refaire la préparation sur B. Confirmer le départ sur A. Les deux clients doivent
+   charger le même camp et se voir. Vérifier `[hub] keeping quest seats` chez B.
+4. Abandonner sur les deux clients et répondre Non à la sauvegarde. Les deux chasseurs
+   doivent redevenir figurants dans le hall. Vérifier `[hub] back in the hall`.
+5. Refaire le départ avec une équipe de quatre. Relever les erreurs éventuelles et leur moment.
 
 ## Parcours à vérifier
 
@@ -76,7 +87,7 @@ au tableau et rester dans le hall. Essayer Guild Card → Give, sélectionner av
 Vérifier Card List chez le destinataire. Refaire le test entre figurants en dehors de toute quête. Ce test ne nécessite aucun don de Felyne.
 
 ```powershell
-$cards = "$env:LOCALAPPDATA\MHForever-cartes-0031"
+$cards = "$env:LOCALAPPDATA\MHForever-cartes-0033"
 .\Start-Hall5.ps1 -Game $game -Iso $iso -Exe $elf -Save $save -SecondSave 'E:\Autre\ULES01213' -Count 2 -NoGroup -Root $cards
 # Après le test
 .\Start-Hall5.ps1 -Root $cards -Stop

@@ -1,12 +1,9 @@
-# Relais Windows · 0032
+# Relais Windows · 0033
 
-Compiler `6be8d42` depuis `hall-no-group-integration` avec Build-Hall.ps1. Suivre LISEZMOI.md
-et lancer les cinq clients avec `-NoGroup` sur des copies de sauvegardes.
+Compiler `fb82e4a` depuis `hall-departure-research`, puis suivre LISEZMOI.md avec `-NoGroup`
+sur des copies de sauvegardes. Commencer par le départ et le retour en duo, puis essayer à quatre.
 
-Sous Linux, le relais MHFX B affiche la quête et son détail sans rendre l’hôte visible au jeu.
-Ensuite, les places de Dexter permettent l’inscription. L’annulation libère la place et un don
-de Méga Potion fonctionne à nouveau entre figurants. Les 56 tests passent.
-
-Sur Windows, vérifier quatre visiteurs simultanés, le détail et l’inscription sur le quatrième
-hôte, puis le départ et le retour. Relever les lignes [board], [hub-net] et [gift] utiles.
-Garder localement tous les fichiers du jeu et les sauvegardes.
+Sous Linux, les deux chasseurs ont chargé le même camp puis sont redevenus figurants après abandon.
+Les 56 tests automatisés passent. Le correctif conserve les places pendant les accusés de départ.
+Voir DEPARTURE.md pour les messages observés. Relever les lignes [hub], [hub-net] et [board]
+des deux clients, avec le résultat en jeu. Garder les données et les sauvegardes sur le PC de test.

@@ -17,6 +17,11 @@ Il part de la PR de Dexter à `c694e80` et ajoute le relais du tableau en `6be8d
 Consulter la [note d’intégration](NO_GROUP.md) et le [kit Windows](windows/LISEZMOI.md).
 La série de patches ci-dessous couvre la référence 0031.
 
+## Départ en quête
+
+La branche `hall-departure-research` documente la préparation et le départ, avec un correctif
+validé en duo sous Linux. Voir [Départ en quête](DEPARTURE.md) et le [kit Windows 0033](windows/LISEZMOI.md).
+
 ## Contenu
 
 | Patch | Ce qu'il fait |
