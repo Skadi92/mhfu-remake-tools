@@ -28,6 +28,12 @@ Le kit 0034 suit la branche `hall-board-fixes`. Il applique les [correctifs du t
 au mode de Dexter et ajoute les traces de [préparation chez l’hôte](DEPARTURE.md).
 Le [guide Windows](windows/LISEZMOI.md) contient les essais de régression.
 
+## Kit de test à neuf fenêtres
+
+Le [kit Windows 0035](windows/LISEZMOI.md) compile `6b07d90` depuis `hall-windows-nine`.
+Le lanceur démarre neuf clients par défaut. Le kit inclut le merge de Dexter, le tableau relayé
+et le correctif des accusés de départ.
+
 ## Contenu
 
 | Patch | Ce qu'il fait |

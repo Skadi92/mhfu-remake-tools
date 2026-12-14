@@ -7,23 +7,23 @@ param(
     [string]$Root = "$env:LOCALAPPDATA\MHForever-builds"
 )
 $ErrorActionPreference = 'Stop'
-$revision = '61f8da058150533af37469d0337e230bbd0e96a3'
+$revision = '6b07d90190bb0670abc9bf094e4619310c9a5943'
 $isoPath = (Resolve-Path -LiteralPath $Iso).Path
 $elfPath = (Resolve-Path -LiteralPath $Exe).Path
 $app = (Resolve-Path -LiteralPath $ReleaseApp).Path
 if (!(Test-Path -LiteralPath "$app\mhfu.exe" -PathType Leaf)) { throw 'Expected the release app folder containing mhfu.exe.' }
 $base = Join-Path $Root ("hall-" + $revision.Substring(0,7))
 if (Test-Path -LiteralPath $base) { throw "Already exists: $base. Choose another -Root for a new build." }
-foreach ($tool in 'git','python','cmake','ninja','clang-cl') { Get-Command $tool -ErrorAction Stop | Out-Null }
+foreach ($tool in 'git','python','cmake','ctest','ninja','clang-cl') { Get-Command $tool -ErrorAction Stop | Out-Null }
 New-Item -ItemType Directory -Path $base -Force | Out-Null
 Push-Location -LiteralPath $base
 try {
-    git clone --single-branch --branch hall-board-fixes --no-checkout https://github.com/Skadi92/MHForever.git src
+    git clone --single-branch --branch hall-windows-nine --no-checkout https://github.com/Skadi92/MHForever.git src
     if ($LASTEXITCODE) { throw 'Clone failed' }
     Set-Location src
     git checkout --detach $revision
     if ($LASTEXITCODE -or (git rev-parse HEAD) -ne $revision) { throw 'Unexpected revision' }
-    cmake --preset windows-clang
+    cmake --preset windows-clang "-DMHF_BUILD_LAUNCHER=OFF"
     if ($LASTEXITCODE) { throw 'Tool configuration failed' }
     cmake --build --preset windows-clang --target mhf_recomp mhfu_extract_overlays test_mhfu_hall_roster test_mhfu_hall_card test_mhfu_hall_gift test_mhfu_hall_board test_mhfu_hall_extended test_adhoc_hub_seats
     if ($LASTEXITCODE) { throw 'Tool build failed' }
@@ -31,7 +31,7 @@ try {
     if ($LASTEXITCODE) { throw 'Hall tests failed' }
     python games/mhfu/tools/prepare.py --iso $isoPath --exe $elfPath --tools build/windows-clang
     if ($LASTEXITCODE) { throw 'Game preparation failed' }
-    cmake --preset windows-clang -B build/game "-DMHF_MHFU_GENERATED=user_data/generated/ULES01213" "-DMHF_BUILD_TESTS=OFF"
+    cmake --preset windows-clang -B build/game "-DMHF_MHFU_GENERATED=user_data/generated/ULES01213" "-DMHF_BUILD_TESTS=OFF" "-DMHF_BUILD_LAUNCHER=OFF"
     if ($LASTEXITCODE) { throw 'Game configuration failed' }
     cmake --build build/game --target mhfu
     if ($LASTEXITCODE) { throw 'Game build failed' }

@@ -1,24 +1,26 @@
 ﻿<#
-  Lance N instances de MHForever (version hub-research) avec --extended-halls, chacune avec sa propre carte mémoire,
-  son propre nom et sa propre adresse MAC, pour tester le hall à 5 joueurs sur un seul PC.
+  Lance N instances de MHForever (version hall-windows-nine) avec --extended-halls, chacune avec sa propre carte mémoire,
+  son propre nom et sa propre adresse MAC, pour tester le hall à 9 joueurs sur un seul PC.
 
   Exemple :
-    .\Start-Hall5.ps1 -Game "C:\mhf\MHForever-test\app\mhfu.exe" `
+    .\Start-Hall9.ps1 -Game "C:\mhf\MHForever-test\app\mhfu.exe" `
                       -Iso "D:\ISO\MHFU (Europe) (v1.01).iso" `
                       -Exe "$env:APPDATA\MHForever\games\ULES01213\executable.elf" `
                       -Save "C:\chemin\vers\ta\sauvegarde\ULES01213"
-  Arrêter : .\Start-Hall5.ps1 -Stop
+  Arrêter : .\Start-Hall9.ps1 -Stop
 #>
 param(
-    [string]$Game,                 # le mhfu.exe compilé depuis hub-research
+    [string]$Game,                 # le mhfu.exe compilé depuis hall-windows-nine
     [string]$Iso,                  # l'ISO européenne ULES01213 v1.01
     [string]$Exe,                  # executable.elf préparé par le launcher officiel
     [string]$Save,                 # un dossier de sauvegarde ULES01213 (copié dans chaque instance)
-    [int]$Count = 5,
+    [int]$Count = 9,
     [string]$Server = "socom.cc",  # serveur ad hoc (hall vide conseillé : le 24)
     [string]$Language = "en",
+    [ValidatePattern('^[A-Za-z0-9]{8}$')]
+    [string]$RoomCode,
     [int]$Scale = 1,
-    [string]$Root = "$env:LOCALAPPDATA\MHForever-hall5",
+    [string]$Root = "$env:LOCALAPPDATA\MHForever-hall9-0035",
     [string]$SecondSave,          # sauvegarde distincte pour le client 2, dans un nouveau Root
     [switch]$NoGroup,             # tableau expérimental sans changement de partenaires
     [switch]$Stop
@@ -52,6 +54,12 @@ if ($SecondSave) {
         throw "Sauvegardes identiques. Utiliser deux personnages créés indépendamment."
     }
 }
+$Game = (Resolve-Path -LiteralPath $Game).Path
+$Iso = (Resolve-Path -LiteralPath $Iso).Path
+$Exe = (Resolve-Path -LiteralPath $Exe).Path
+$Save = (Resolve-Path -LiteralPath $Save).Path
+if ($SecondSave) { $SecondSave = (Resolve-Path -LiteralPath $SecondSave).Path }
+
 New-Item -ItemType Directory -Force -Path $Root | Out-Null
 
 # Un préfixe d'adresse MAC tiré une fois pour ce PC (deux PC de test ne se marchent pas dessus sur un serveur public).
@@ -76,11 +84,12 @@ for ($n = 1; $n -le $Count; $n++) {
                   "--scale", $Scale, "--name", "Hunter$n", "--language", $Language,
                   "--music-volume", "0", "--sfx-volume", "0",
                   "--adhoc-server", $Server, "--adhoc-mac", $mac, $hallMode, "--hall-felyne-meal")
+    if ($RoomCode) { $gameArgs += @("--adhoc-room", $RoomCode) }
     $p = Start-Process -FilePath $Game -ArgumentList $gameArgs -WorkingDirectory $gameDir -PassThru `
                        -RedirectStandardError (Join-Path $inst "game.log") -RedirectStandardOutput (Join-Path $inst "out.log")
     $pids += $p.Id
+    $pids | Set-Content -LiteralPath $pidFile
     "Instance $n : PID $($p.Id), MAC $mac, journal $inst\game.log"
     Start-Sleep -Seconds 3
 }
-$pids | Set-Content $pidFile
-"Fais entrer les instances une par une dans le même hall (le 24). Arrêt : .\Start-Hall5.ps1 -Stop"
+"Fais entrer les instances une par une dans le même hall (le 24). Arrêt : .\Start-Hall9.ps1 -Stop"
