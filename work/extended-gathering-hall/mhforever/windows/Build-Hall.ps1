@@ -7,7 +7,7 @@ param(
     [string]$Root = "$env:LOCALAPPDATA\MHForever-builds"
 )
 $ErrorActionPreference = 'Stop'
-$revision = '1b9171a91e28865ad2c5e5e8b58cf138374a702d'
+$revision = 'd8f9a6ed161171d2c34905753ad50551fb703c8d'
 $isoPath = (Resolve-Path -LiteralPath $Iso).Path
 $elfPath = (Resolve-Path -LiteralPath $Exe).Path
 $app = (Resolve-Path -LiteralPath $ReleaseApp).Path

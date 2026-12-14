@@ -20,7 +20,7 @@ param(
     [ValidatePattern('^[A-Za-z0-9]{8}$')]
     [string]$RoomCode,
     [int]$Scale = 1,
-    [string]$Root = "$env:LOCALAPPDATA\MHForever-hall9-0036",
+    [string]$Root = "$env:LOCALAPPDATA\MHForever-hall9-0037",
     [string]$SecondSave,          # sauvegarde distincte pour le client 2, dans un nouveau Root
     [switch]$NoGroup,             # tableau expérimental sans changement de partenaires
     [switch]$Stop

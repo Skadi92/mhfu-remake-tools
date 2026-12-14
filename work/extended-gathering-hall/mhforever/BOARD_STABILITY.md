@@ -40,3 +40,21 @@ Un second essai sous Linux, à deux sur la révision `1b9171a` du kit, a confirm
 l’inscription du premier coup et la ligne `[board] native join result 0, code 0000`.
 Le prochain essai Windows à neuf doit vérifier si le refus intermittent de 0035
 réapparaît. En cas de refus, relever le message à l’écran et la ligne du journal.
+
+## Détails d’une quête déjà rejointe · version 0037
+
+Sur Windows à neuf en 0036, Hunter5 a reçu « Cannot confirm quest details » en
+consultant les quêtes des hôtes 7 et 8. Les hôtes ont répondu par des datagrammes
+de 411 octets. L’erreur survenait avant la demande de place.
+
+L’essai Linux a confirmé le format. La réponse native `66/05 v2` comporte
+25 octets suivis de 193 octets par membre. Le relais de 0036 attendait toujours
+218 octets, la taille de la réponse quand l’hôte est seul. Il rejetait donc la
+réponse de 411 octets dès qu’un invité était inscrit. En mode no-group, cette
+réponse doit passer par le relais pour atteindre un visiteur encore hors de l’équipe.
+
+La révision `d8f9a6e` accepte les réponses de un à quatre membres et vérifie que
+leur taille correspond au nombre annoncé. Sur la même quête des Monts enneigés,
+le visiteur 0036 a vu l’erreur, puis le visiteur corrigé a vu la fiche à 2/4 et
+s’est inscrit à la première confirmation (résultat natif 0, code 0000).
+Sept tests ciblés passent. Le kit 0037 permet de refaire le scénario sous Windows.

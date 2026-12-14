@@ -1,6 +1,6 @@
-# Relais Windows · 0036 · Stabilité des quêtes
+# Relais Windows · 0037 · Stabilité des quêtes
 
-Compiler `1b9171a` depuis `hall-board-stability` et utiliser Start-Hall9.ps1 comme dans
+Compiler `d8f9a6e` depuis `hall-board-stability` et utiliser Start-Hall9.ps1 comme dans
 LISEZMOI.md. Priorité aux quatre hôtes simultanés vus par plusieurs visiteurs, au détail
 de la quatrième quête, puis à l’inscription du premier coup. Essayer ensuite la seconde
 page avec cinq quêtes, et une inscription après refus. Relever le texte du jeu et les
