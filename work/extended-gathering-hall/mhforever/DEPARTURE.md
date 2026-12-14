@@ -62,3 +62,7 @@ Cette mesure permet de comparer le statut transporté par MHForever et les déci
 Pour l’instant, le jeu pilote encore la préparation et la composition de la partie. Il reste à
 piloter la préparation dans le hall et à retarder le moment où les sièges deviennent des pairs
 natifs.
+
+Sur `61f8da0`, le quatrième hôte a observé « non prêt, prêt, non prêt, prêt » pour son seul
+invité. Les trois envois natifs `67/04` ont conservé le dernier « prêt » du moment du départ.
+Ces deux chasseurs ont chargé le même camp. Les trois autres hôtes sont restés dans le hall.

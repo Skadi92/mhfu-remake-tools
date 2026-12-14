@@ -40,3 +40,10 @@ Les 56 tests de la configuration Linux passent.
 Voir le [scénario Windows](windows/LISEZMOI.md) pour les visiteurs simultanés, le quatrième hôte,
 le départ et le retour de chasse. Les messages natifs d’arrivée et de sortie restent visibles
 lorsqu’une place est effectivement attribuée ou libérée.
+
+## Essai à cinq sur 61f8da0
+
+Quatre hôtes ont posté leur quête, avec un cinquième client devant le tableau. La première page
+contenait trois réponses. La seconde contenait uniquement celle du quatrième hôte. Le visiteur
+a ouvert le détail puis reçu « Quest joined ». Sa liste de partenaires natifs est restée vide
+jusqu’à la confirmation, après laquelle seul le quatrième hôte est apparu.
