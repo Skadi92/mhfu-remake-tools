@@ -7,7 +7,7 @@ param(
     [string]$Root = "$env:LOCALAPPDATA\MHForever-builds"
 )
 $ErrorActionPreference = 'Stop'
-$revision = '6227eb771ba1e7a626bed122357343356133c484'
+$revision = '6be8d429a4f598580391c77dd1838c943825dc65'
 $isoPath = (Resolve-Path -LiteralPath $Iso).Path
 $elfPath = (Resolve-Path -LiteralPath $Exe).Path
 $app = (Resolve-Path -LiteralPath $ReleaseApp).Path
@@ -18,16 +18,16 @@ foreach ($tool in 'git','python','cmake','ninja','clang-cl') { Get-Command $tool
 New-Item -ItemType Directory -Path $base -Force | Out-Null
 Push-Location -LiteralPath $base
 try {
-    git clone --single-branch --branch hub-research --no-checkout https://github.com/Skadi92/MHForever.git src
+    git clone --single-branch --branch hall-no-group-integration --no-checkout https://github.com/Skadi92/MHForever.git src
     if ($LASTEXITCODE) { throw 'Clone failed' }
     Set-Location src
     git checkout --detach $revision
     if ($LASTEXITCODE -or (git rev-parse HEAD) -ne $revision) { throw 'Unexpected revision' }
     cmake --preset windows-clang
     if ($LASTEXITCODE) { throw 'Tool configuration failed' }
-    cmake --build --preset windows-clang --target mhf_recomp mhfu_extract_overlays test_mhfu_hall_roster test_mhfu_hall_card test_mhfu_hall_gift test_mhfu_hall_board
+    cmake --build --preset windows-clang --target mhf_recomp mhfu_extract_overlays test_mhfu_hall_roster test_mhfu_hall_card test_mhfu_hall_gift test_mhfu_hall_board test_mhfu_hall_extended test_adhoc_hub_seats
     if ($LASTEXITCODE) { throw 'Tool build failed' }
-    ctest --test-dir build/windows-clang -R '^mhfu_hall_(roster|card|gift|board)$' --no-tests=error --output-on-failure
+    ctest --test-dir build/windows-clang -R '^(mhfu_hall_(roster|card|gift|board|extended)|psp_adhoc_hub_seats)$' --no-tests=error --output-on-failure
     if ($LASTEXITCODE) { throw 'Hall tests failed' }
     python games/mhfu/tools/prepare.py --iso $isoPath --exe $elfPath --tools build/windows-clang
     if ($LASTEXITCODE) { throw 'Game preparation failed' }

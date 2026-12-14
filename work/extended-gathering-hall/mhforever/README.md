@@ -10,6 +10,13 @@ recompilé, textures). Chacun doit utiliser sa propre copie du jeu.
 
 Seule la version européenne **ULES01213 v1.01** est prise en charge pour l'instant.
 
+## Branche d’intégration
+
+Le prototype combiné se trouve sur `hall-no-group-integration` dans les deux forks.
+Il part de la PR de Dexter à `c694e80` et ajoute le relais du tableau en `6be8d42`.
+Consulter la [note d’intégration](NO_GROUP.md) et le [kit Windows](windows/LISEZMOI.md).
+La série de patches ci-dessous couvre la référence 0031.
+
 ## Contenu
 
 | Patch | Ce qu'il fait |

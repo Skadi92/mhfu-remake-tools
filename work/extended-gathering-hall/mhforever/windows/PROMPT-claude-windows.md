@@ -1,11 +1,12 @@
-# Relais Windows · 0031
+# Relais Windows · 0032
 
-Compiler 6227eb7 avec Build-Hall.ps1 puis suivre LISEZMOI.md. Conserver les originaux des
-sauvegardes et travailler sur des copies jetables. Pour la carte et les Felynes, choisir deux
-personnages distincts avec cuisine ouverte et une place libre dans la réserve du destinataire.
+Compiler `6be8d42` depuis `hall-no-group-integration` avec Build-Hall.ps1. Suivre LISEZMOI.md
+et lancer les cinq clients avec `-NoGroup` sur des copies de sauvegardes.
 
-Sur Linux, les 60 tests passent. Les essais entre figurants ont confirmé les échanges de Méga
-Potions dans les deux sens, Brian dans la réserve après réception et la carte de Hunter chez qq.
-Vérifier en priorité l’annulation immédiate, le changement de page à cinq, la conservation de
-l’équipe de quête et un échange entre coéquipiers. Vérifier les stocks avant et après chaque essai.
-Renvoyer le scénario, la version et les résultats des deux côtés. Garder les données du jeu en local.
+Sous Linux, le relais MHFX B affiche la quête et son détail sans rendre l’hôte visible au jeu.
+Ensuite, les places de Dexter permettent l’inscription. L’annulation libère la place et un don
+de Méga Potion fonctionne à nouveau entre figurants. Les 56 tests passent.
+
+Sur Windows, vérifier quatre visiteurs simultanés, le détail et l’inscription sur le quatrième
+hôte, puis le départ et le retour. Relever les lignes [board], [hub-net] et [gift] utiles.
+Garder localement tous les fichiers du jeu et les sauvegardes.
