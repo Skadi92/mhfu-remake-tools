@@ -1,6 +1,7 @@
 # MHFU Project Tools
 
 - [PSPRecomp Workshop](outils/atelier-mhfu) — graphical interface, diagnostics, scenarios, and tests.
+- [Extended Gathering Hall](work/extended-gathering-hall/README.md) — multiplayer research, [Windows test kit](work/extended-gathering-hall/mhforever/windows/LISEZMOI.md) and [MHForever patches](work/extended-gathering-hall/mhforever/README.md).
 - [Development probes](work) — inspection, validation, and benchmarks.
 - [Native runtime tools](native-runtime) — diagnostics, validation, image comparison, and reports.
 - [Analysis](analyse) — ELF/MIPS, NIDs, overlays, and a C/Python test harness.

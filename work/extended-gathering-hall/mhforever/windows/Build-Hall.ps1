@@ -25,9 +25,9 @@ try {
     if ($LASTEXITCODE -or (git rev-parse HEAD) -ne $revision) { throw 'Unexpected revision' }
     cmake --preset windows-clang
     if ($LASTEXITCODE) { throw 'Tool configuration failed' }
-    cmake --build --preset windows-clang --target mhf_recomp mhfu_extract_overlays test_mhfu_hall_roster test_mhfu_hall_card test_mhfu_hall_gift
+    cmake --build --preset windows-clang --target mhf_recomp mhfu_extract_overlays test_mhfu_hall_roster test_mhfu_hall_card test_mhfu_hall_gift test_mhfu_hall_board
     if ($LASTEXITCODE) { throw 'Tool build failed' }
-    ctest --test-dir build/windows-clang -R '^mhfu_hall_(roster|card|gift)$' --no-tests=error --output-on-failure
+    ctest --test-dir build/windows-clang -R '^mhfu_hall_(roster|card|gift|board)$' --no-tests=error --output-on-failure
     if ($LASTEXITCODE) { throw 'Hall tests failed' }
     python games/mhfu/tools/prepare.py --iso $isoPath --exe $elfPath --tools build/windows-clang
     if ($LASTEXITCODE) { throw 'Game preparation failed' }

@@ -1,4 +1,4 @@
-# Hall étendu · 0031 · Give et Receive
+# Hall étendu · 0032 · Tableau sans groupe
 
 MHForever 0.16.0, branche hub-research, révision 6227eb7, MHFU Europe ULES01213 v1.01.
 Le kit compile une copie privée du jeu sous Windows. Il laisse le dépôt et la release d’origine intacts.
@@ -16,13 +16,35 @@ $game = "$env:LOCALAPPDATA\MHForever-builds\hall-6227eb7\app\mhfu.exe"
 .\Start-Hall5.ps1 -Game $game -Iso $iso -Exe $elf -Save $save -Count 5
 ```
 
-Le script de compilation récupère la révision exacte, vérifie les trois tests du hall, régénère les hooks et copie
+Le script de compilation récupère la révision exacte, vérifie les quatre tests du hall, régénère les hooks et copie
 le programme avec les ressources de la release. Pour une seconde compilation, choisir un autre dossier
 avec `-Root` et adapter `$game`. Le lanceur utilise socom.cc par défaut, surchargeable avec `-Server`.
 Il réutilise les cartes mémoire de test dans `%LOCALAPPDATA%\MHForever-hall5`. Fermer les anciennes
 instances avant de lancer les nouvelles. Pour arrêter cette session, lancer `.\Start-Hall5.ps1 -Stop`.
 
-## Priorité aux dons entre figurants
+## Comparer les modes du tableau
+
+Le lancement ci-dessus utilise le mode de référence `--hall-hub`. Pour essayer le tableau expérimental,
+fermer ces instances et utiliser une racine distincte. Le kit 0031 garde sa révision 6227eb7.
+
+```powershell
+.\Start-Hall5.ps1 -Stop
+$lab = "$env:LOCALAPPDATA\MHForever-board-0032"
+.\Start-Hall5.ps1 -Game $game -Iso $iso -Exe $elf -Save $save -Count 5 -NoGroup -Root $lab
+# En fin de test
+.\Start-Hall5.ps1 -Root $lab -Stop
+```
+
+1. A poste une quête à quatre places. B, C, D et E s’approchent ensemble du tableau puis pressent □.
+   Contrôler que les quatre voient la même fiche et qu’aucun message d’entrée ou de sortie ne s’affiche.
+2. Ouvrir le détail avec ×. Vérifier les lignes `[board]` dans les journaux et la liste vide après
+   `shown to the game:` dans la dernière ligne `[hub-net]` de chaque client avant inscription.
+3. Fermer puis rouvrir le tableau, faire annuler A et vérifier que sa quête disparaît.
+4. Faire poster quatre hôtes. Le cinquième joueur change de page avec △ avant de presser □.
+5. Tester une inscription, puis une annulation. L’inscription utilise encore les groupes de quête.
+   Si le tableau bloque, relever les journaux des deux côtés et relancer sans `-NoGroup`.
+
+## Dons entre figurants
 
 Utiliser des copies de sauvegardes. Tous les clients doivent avoir la même version. Entrer dans le même
 hall sans rejoindre de quête ni s’approcher du tableau. Avec cinq clients, essayer aussi la seconde page

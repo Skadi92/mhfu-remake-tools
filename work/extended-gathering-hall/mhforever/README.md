@@ -62,7 +62,7 @@ Les détails, les adresses et les tests sont dans `../HALL_BOX_FINDINGS.md`.
 
 ## Utiliser
 
-- Avec `--hall-hub`, Start → Player Info permet de parcourir les chasseurs avec L/R. Test local à six instances, cinq figurants affichés sur deux pages (3 + 2). La fiche reprend les données à l’arrivée. Les dons entre figurants restent à implémenter.
+- Avec `--hall-hub`, Start → Player Info permet de parcourir les chasseurs avec L/R. Test local à six instances, cinq figurants affichés sur deux pages (3 + 2). La fiche reprend les données à l’arrivée. Les échanges entre figurants sont décrits dans [Give et Receive](GIVE_RECEIVE.md) et [Guild Card](GUILD_CARD.md).
 
 - Options du jeu : `--hall-change-equipment`, `--hall-felyne-meal` (ou les réglages du launcher du même nom).
 - Tous les joueurs d'un même hall doivent avoir cette version avec l'option activée : un client officiel ignore le

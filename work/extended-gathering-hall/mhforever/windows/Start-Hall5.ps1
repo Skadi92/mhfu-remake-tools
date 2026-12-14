@@ -20,6 +20,7 @@ param(
     [int]$Scale = 1,
     [string]$Root = "$env:LOCALAPPDATA\MHForever-hall5",
     [string]$SecondSave,          # sauvegarde distincte pour le client 2, dans un nouveau Root
+    [switch]$NoGroup,             # tableau expérimental sans changement de partenaires
     [switch]$Stop
 )
 $ErrorActionPreference = "Stop"
@@ -62,6 +63,7 @@ if (-not (Test-Path $macFile)) {
 $macPrefix = (Get-Content $macFile).Trim()
 
 $gameDir = Split-Path -Parent (Resolve-Path $Game)
+$hallMode = if ($NoGroup) { "--hall-no-group" } else { "--hall-hub" }
 $pids = @()
 for ($n = 1; $n -le $Count; $n++) {
     $inst = Join-Path $Root "inst$n"
@@ -73,7 +75,7 @@ for ($n = 1; $n -le $Count; $n++) {
     $gameArgs = @("--iso", "`"$Iso`"", "--exe", "`"$Exe`"", "--memstick", "`"$inst\stick`"", "--window",
                   "--scale", $Scale, "--name", "Hunter$n", "--language", $Language,
                   "--music-volume", "0", "--sfx-volume", "0",
-                  "--adhoc-server", $Server, "--adhoc-mac", $mac, "--hall-hub", "--hall-felyne-meal")
+                  "--adhoc-server", $Server, "--adhoc-mac", $mac, $hallMode, "--hall-felyne-meal")
     $p = Start-Process -FilePath $Game -ArgumentList $gameArgs -WorkingDirectory $gameDir -PassThru `
                        -RedirectStandardError (Join-Path $inst "game.log") -RedirectStandardOutput (Join-Path $inst "out.log")
     $pids += $p.Id
