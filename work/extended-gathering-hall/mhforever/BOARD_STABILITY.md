@@ -27,9 +27,6 @@ du jeu pour les tentatives qui ont échoué.
 - Le callback natif journalise le résultat de l’inscription. Si le jeu refuse,
   MHForever libère la demande afin que l’essai suivant puisse repartir proprement.
 
-La validation à faire en jeu porte sur la quatrième ligne, le renouvellement des places
-après un refus réellement reproduit et deux réponses reçues simultanément.
-
 ## Essai à six sous Linux
 
 Quatre hôtes, dont le dernier annonceur 6, ont posté des quêtes. Les clients 2 et 7
@@ -38,3 +35,8 @@ liste de partenaires natifs vide. Les deux ont lu la fiche de l’hôte 6 et rej
 quête à la première confirmation. Ces essais utilisent `ea4a743`, avec la même
 pagination, les mêmes annonces et le même réseau que la révision du kit. Le commit
 suivant place l’observation des refus sur le callback natif d’inscription.
+
+Un second essai sous Linux, à deux sur la révision `1b9171a` du kit, a confirmé
+l’inscription du premier coup et la ligne `[board] native join result 0, code 0000`.
+Le prochain essai Windows à neuf doit vérifier si le refus intermittent de 0035
+réapparaît. En cas de refus, relever le message à l’écran et la ligne du journal.
