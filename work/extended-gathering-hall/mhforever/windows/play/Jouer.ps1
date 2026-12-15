@@ -7,7 +7,8 @@ param(
     [string]$Exe,
     [string]$Memstick,
     [string]$Server,
-    [ValidatePattern('^[0-9A-HJ-KM-NP-TV-Z]{8}$')]
+    [AllowEmptyString()]
+    [ValidatePattern('^(?:[0-9A-HJ-KM-NP-TV-Z]{8})?$')]
     [string]$RoomCode
 )
 
@@ -70,7 +71,7 @@ if ($Configurer -or !$previous -or $previous.Revision -ne $revision -or $PSBound
         $Memstick = Join-Path $saves 'ULES01213'
     }
     if (!$Server) { $Server = if ($previous.Server) { $previous.Server } else { 'socom.cc' } }
-    if (!$PSBoundParameters.ContainsKey('RoomCode')) { $RoomCode = $previous.RoomCode }
+    if (!$PSBoundParameters.ContainsKey('RoomCode')) { $RoomCode = [string]$previous.RoomCode }
 
     $mac = $previous.Mac
     if (!$mac) {
