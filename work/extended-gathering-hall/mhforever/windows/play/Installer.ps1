@@ -25,3 +25,4 @@ if (!(Test-Path -LiteralPath $game -PathType Leaf)) {
 $config = @{ ConfigurerSeulement = $true; Game = $game; Iso = $Iso; Exe = $Exe; Server = $Server; Mode = $Mode }
 if ($Memstick) { $config.Memstick = $Memstick }
 & (Join-Path $PSScriptRoot 'Jouer.ps1') @config
+& (Join-Path $PSScriptRoot 'Build-Launcher.ps1') -Root $Root
