@@ -2,6 +2,8 @@
 param(
     [switch]$Configurer,
     [switch]$ConfigurerSeulement,
+    [switch]$Diagnostic,
+    [switch]$EquipementFigurants,
     [string]$Game,
     [string]$Iso,
     [string]$Exe,
@@ -126,12 +128,26 @@ $gameArgs = @(
 )
 if ($settings.Mode -ne 'Classique') { $gameArgs += '--hall-no-group' }
 if ($settings.RoomCode) { $gameArgs += @('--adhoc-room', $settings.RoomCode) }
-foreach ($name in 'MHF_TRACE_ADHOC', 'MHF_HUB_TRACE', 'MHF_HUB_SEAT_PROBE') {
+foreach ($name in 'MHF_TRACE_ADHOC', 'MHF_HUB_TRACE', 'MHF_HUB_SEAT_PROBE', 'MHF_HALL_FAULT_TRACE', 'MHF_HALL_FIGURANT_EQUIPMENT') {
     Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue
 }
+if ($Diagnostic) {
+    $env:MHF_HALL_FAULT_TRACE = '1'
+    $env:MHF_HUB_TRACE = '1'
+    $diagnosticLog = Join-Path $settingsDir ('diagnostic-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + "-$PID.log")
+    Write-Host "Journal du diagnostic - $diagnosticLog"
+}
+if ($EquipementFigurants) { $env:MHF_HALL_FIGURANT_EQUIPMENT = '1' }
 Push-Location -LiteralPath (Split-Path -Parent $settings.Game)
 try {
-    & $settings.Game @gameArgs
+    if ($Diagnostic) {
+        # Windows PowerShell wraps native stderr in error records.
+        $ErrorActionPreference = 'Continue'
+        & $settings.Game @gameArgs 2> $diagnosticLog
+        $ErrorActionPreference = 'Stop'
+    } else {
+        & $settings.Game @gameArgs
+    }
     if ($LASTEXITCODE) { throw "Le jeu s'est termine avec le code $LASTEXITCODE." }
 } finally {
     Pop-Location
