@@ -121,9 +121,10 @@ New-Item -ItemType Directory -Path $settings.Memstick -Force | Out-Null
 $gameArgs = @(
     '--iso', $settings.Iso, '--exe', $settings.Exe, '--memstick', $settings.Memstick,
     '--window', '--fullscreen', '--scale', '3',
+    '--hall-change-equipment', '--hall-felyne-meal',
     '--adhoc-server', $settings.Server, '--adhoc-mac', $settings.Mac
 )
-if ($settings.Mode -ne 'Classique') { $gameArgs += @('--hall-no-group', '--hall-felyne-meal') }
+if ($settings.Mode -ne 'Classique') { $gameArgs += '--hall-no-group' }
 if ($settings.RoomCode) { $gameArgs += @('--adhoc-room', $settings.RoomCode) }
 foreach ($name in 'MHF_TRACE_ADHOC', 'MHF_HUB_TRACE', 'MHF_HUB_SEAT_PROBE') {
     Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue
