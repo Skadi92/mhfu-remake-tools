@@ -82,7 +82,12 @@ appelle la mise à jour d’état depuis `0889A990` (état `03` vers `02`) et af
 place MHForever. La réservation seule ne suffit donc pas à garder le contrat
 dans l’interface de préparation.
 
-Le prototype suivant doit conserver la réservation même après la perte
-intentionnelle du pair et distinguer ce cas d’une vraie annulation. Il faudra
-ensuite remettre le contrat local et l’état prêt à la disposition du jeu
-avant le départ. La branche de recherche reprend la base 0.17.1.
+À partir de `0ddc71f` (base 0.17.1), la sonde reconnaît cette transition
+lorsque le masquage est actif et garde la réservation. Essai à deux sous Linux
+avec l’hôte `c5b650a`. Le visiteur a ouvert la fiche et rejoint la quête.
+Après le masquage, son jeu a affiché « Quest Party Dissolved », mais la place
+était encore confirmée après l’attente. En sortant de la sonde avec Select,
+l’invité a libéré la place puis a pu rejoindre à nouveau.
+
+Il reste à faire fonctionner le contrat et la préparation dans le hall sans
+exposer les pairs natifs, puis à reconstruire leur état avant le départ.
