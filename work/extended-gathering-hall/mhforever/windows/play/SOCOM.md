@@ -1,13 +1,16 @@
 # MHForever Hall · Diagnostic socom.cc · Windows
 
-Cette version candidate reprend MHForever 0.17.1 pour Freedom Unite Europe
-(ULES01213 v1.01). Elle s’installe à côté de la version jouable.
+Ce kit pour Freedom Unite Europe (ULES01213 v1.01) compile la révision
+`6f0f5b8` de `Skadi92/MHForever`. Elle intègre la branche `main`
+synchronisée sur Mango à la révision `0f4fe67` (0.17.1), avec le hall étendu
+et les correctifs de diagnostic. Elle s’installe à côté de la version jouable.
 
 ## Compiler une fois
 
 Depuis Developer PowerShell for VS 2022 x64, avec Git, clang-cl, CMake, Ninja
 et Python, réutilise ton ISO, son `executable.elf` et le dossier `app` de
-Mango 0.17.1. Adapte les chemins.
+Mango 0.17.1. Adapte les chemins. Si tu as déjà compilé le kit précédent,
+relance la commande avec ce nouveau `Client.json`.
 
 ```powershell
 .\Build-Hall.ps1 -Manifest .\Client.json -Iso 'E:\MHFU\disc.iso' `
