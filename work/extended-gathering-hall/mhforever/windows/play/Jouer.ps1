@@ -7,14 +7,25 @@ param(
     [string]$Exe,
     [string]$Memstick,
     [string]$Server,
-    [ValidatePattern('^[0-9A-HJ-KM-NP-TV-Z]{8}$')]
+    [ValidateSet('Etendu', 'Classique')]
+    [string]$Mode,
+    [AllowEmptyString()]
+    [ValidatePattern('^(?:[0-9A-HJ-KM-NP-TV-Z]{8})?$')]
     [string]$RoomCode
 )
 
 $ErrorActionPreference = 'Stop'
 $revision = 'd8f9a6e'
+$manifest = Join-Path $PSScriptRoot 'Client.json'
+if (Test-Path -LiteralPath $manifest -PathType Leaf) {
+    $client = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
+    if ($client.Revision -notmatch '^[0-9a-f]{40}$') { throw 'Revision de client invalide.' }
+    $revision = $client.Revision.Substring(0, 7)
+}
 $settingsDir = Join-Path $env:LOCALAPPDATA 'MHForever-Hall-Play'
-$settingsFile = Join-Path $settingsDir 'settings.json'
+$settingsFile = if ($revision -eq 'd8f9a6e') { Join-Path $settingsDir 'settings.json' } else {
+    Join-Path $settingsDir "settings-$revision.json"
+}
 $launcherData = if ($env:MHF_DATA_DIR) { $env:MHF_DATA_DIR } else { Join-Path $env:APPDATA 'MHForever' }
 
 function Select-LocalFile([string]$Path, [string]$Title, [string]$Filter) {
@@ -70,7 +81,8 @@ if ($Configurer -or !$previous -or $previous.Revision -ne $revision -or $PSBound
         $Memstick = Join-Path $saves 'ULES01213'
     }
     if (!$Server) { $Server = if ($previous.Server) { $previous.Server } else { 'socom.cc' } }
-    if (!$PSBoundParameters.ContainsKey('RoomCode')) { $RoomCode = $previous.RoomCode }
+    if (!$Mode) { $Mode = if ($previous.Mode) { $previous.Mode } else { 'Etendu' } }
+    if (!$PSBoundParameters.ContainsKey('RoomCode')) { $RoomCode = [string]$previous.RoomCode }
 
     $mac = $previous.Mac
     if (!$mac) {
@@ -79,13 +91,14 @@ if ($Configurer -or !$previous -or $previous.Revision -ne $revision -or $PSBound
     }
     $settings = [ordered]@{
         Revision = $revision
-        Game = Select-LocalFile $Game 'Choisir le mhfu.exe de MHForever Hall 0037' 'MHForever|mhfu.exe'
+        Game = Select-LocalFile $Game "Choisir le mhfu.exe de MHForever Hall ($revision)" 'MHForever|mhfu.exe'
         Iso = Select-LocalFile $Iso 'Choisir le disque MHFU Europe v1.01' 'Image ISO|*.iso'
         Exe = Select-LocalFile $Exe 'Choisir executable.elf prepare par MHForever' 'Executable PSP|*.elf'
         Memstick = [IO.Path]::GetFullPath($Memstick)
         Server = $Server
         RoomCode = $RoomCode
         Mac = $mac
+        Mode = $Mode
     }
     New-Item -ItemType Directory -Path $settingsDir -Force | Out-Null
     $settings | ConvertTo-Json | Set-Content -LiteralPath $settingsFile -Encoding UTF8
@@ -107,9 +120,10 @@ New-Item -ItemType Directory -Path $settings.Memstick -Force | Out-Null
 # Use the same hall and quest behavior as the validated revision.
 $gameArgs = @(
     '--iso', $settings.Iso, '--exe', $settings.Exe, '--memstick', $settings.Memstick,
-    '--window', '--fullscreen', '--scale', '3', '--hall-no-group', '--hall-felyne-meal',
+    '--window', '--fullscreen', '--scale', '3',
     '--adhoc-server', $settings.Server, '--adhoc-mac', $settings.Mac
 )
+if ($settings.Mode -ne 'Classique') { $gameArgs += @('--hall-no-group', '--hall-felyne-meal') }
 if ($settings.RoomCode) { $gameArgs += @('--adhoc-room', $settings.RoomCode) }
 foreach ($name in 'MHF_TRACE_ADHOC', 'MHF_HUB_TRACE', 'MHF_HUB_SEAT_PROBE') {
     Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue

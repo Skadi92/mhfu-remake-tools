@@ -66,3 +66,23 @@ natifs.
 Sur `61f8da0`, le quatrième hôte a observé « non prêt, prêt, non prêt, prêt » pour son seul
 invité. Les trois envois natifs `67/04` ont conservé le dernier « prêt » du moment du départ.
 Ces deux chasseurs ont chargé le même camp. Les trois autres hôtes sont restés dans le hall.
+
+## Réserver une place sans afficher le pair
+
+Sur `hall-no-group-departure` (`07fbabb`), la place confirmée se lit dans
+l’annonce de l’hôte, indépendamment de la liste de pairs native. La sonde
+`MHF_HUB_SEAT_PROBE=1` permet de masquer cette liste avec Select dans le
+mode `--hall-no-group`.
+
+Essai Linux à deux sur la base 0037. L’invité rejoint d’abord normalement.
+Au masquage, son client a une place confirmée et l’hôte annonce une place.
+Quand le jeu perd le pair de l’hôte, il retire l’entrée de quête de l’invité,
+appelle la mise à jour d’état depuis `0889A990` (état `03` vers `02`) et affiche
+« Quest Party Dissolved ». La détection actuelle de sortie libère alors la
+place MHForever. La réservation seule ne suffit donc pas à garder le contrat
+dans l’interface de préparation.
+
+Le prototype suivant doit conserver la réservation même après la perte
+intentionnelle du pair et distinguer ce cas d’une vraie annulation. Il faudra
+ensuite remettre le contrat local et l’état prêt à la disposition du jeu
+avant le départ. La branche de recherche reprend la base 0.17.1.

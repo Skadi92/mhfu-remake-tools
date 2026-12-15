@@ -40,6 +40,10 @@ La version 0037 de la branche `hall-board-stability` a été validée à neuf so
 Le [lanceur Windows pour jouer](windows/play/LISEZMOI.md) utilise le client 0037 compilé
 et les sauvegardes habituelles. Le [kit de diagnostic](windows/LISEZMOI.md) sert aux essais
 à neuf fenêtres.
+
+Le [portage Windows sur Mango 0.17.1](windows/play/0171.md) conserve ces correctifs
+et propose le mode classique pour jouer avec le client officiel. Le
+[prototype de départ](DEPARTURE.md) suit une branche distincte.
 Consulter la [note sur les résultats Windows à neuf et les corrections](BOARD_STABILITY.md).
 
 ## Contenu

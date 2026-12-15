@@ -4,10 +4,20 @@ param(
     [Parameter(Mandatory)][string]$Iso,
     [Parameter(Mandatory)][string]$Exe,
     [Parameter(Mandatory)][string]$ReleaseApp,
-    [string]$Root = "$env:LOCALAPPDATA\MHForever-builds"
+    [string]$Root = "$env:LOCALAPPDATA\MHForever-builds",
+    [string]$Manifest
 )
 $ErrorActionPreference = 'Stop'
 $revision = 'd8f9a6ed161171d2c34905753ad50551fb703c8d'
+$branch = 'hall-board-stability'
+if ($Manifest) {
+    $build = Get-Content -LiteralPath $Manifest -Raw | ConvertFrom-Json
+    if ($build.Revision -notmatch '^[0-9a-f]{40}$' -or $build.Branch -notmatch '^hall-[a-z0-9.-]+$') {
+        throw 'Invalid Hall build manifest.'
+    }
+    $revision = $build.Revision
+    $branch = $build.Branch
+}
 $isoPath = (Resolve-Path -LiteralPath $Iso).Path
 $elfPath = (Resolve-Path -LiteralPath $Exe).Path
 $app = (Resolve-Path -LiteralPath $ReleaseApp).Path
@@ -18,7 +28,7 @@ foreach ($tool in 'git','python','cmake','ctest','ninja','clang-cl') { Get-Comma
 New-Item -ItemType Directory -Path $base -Force | Out-Null
 Push-Location -LiteralPath $base
 try {
-    git clone --single-branch --branch hall-board-stability --no-checkout https://github.com/Skadi92/MHForever.git src
+    git clone --single-branch --branch $branch --no-checkout https://github.com/Skadi92/MHForever.git src
     if ($LASTEXITCODE) { throw 'Clone failed' }
     Set-Location src
     git checkout --detach $revision
