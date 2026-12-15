@@ -91,3 +91,28 @@ l’invité a libéré la place puis a pu rejoindre à nouveau.
 
 Il reste à faire fonctionner le contrat et la préparation dans le hall sans
 exposer les pairs natifs, puis à reconstruire leur état avant le départ.
+
+## Crash de l’invité à 0x00000150 après un changement d’arme
+
+Reproduit avec deux clients Linux sur la base `6f0f5b8`, corrigé dans `4d4a7ed`.
+
+1. L’invité entre dans le hall avec des lames doubles, puis équipe une grande épée au coffre du hall.
+2. Il rejoint la quête et part. Son client plante au chargement du camp, celui de l’hôte continue.
+
+Le changement au coffre recharge le modèle, mais la ligne du chasseur dans sa propre table des pairs
+gardait l’équipement de son entrée dans le hall. Le départ reprend cette ligne : la classe de l’arme
+(`Player + 0x1E8`) est alors celle de l’ancienne, avec le modèle de la nouvelle. Pour les classes 3, 4,
+6, 9 et 10 (lance, épée et bouclier, lames doubles, lancecanon, arc), `game_task.ovl` place aussi le
+second modèle, lu à `Player + 0x1094`. Il est nul ici, d’où l’accès à `0 + 0x150`.
+
+| | Classe | Arme de la fiche | Fichier chargé | Second modèle |
+| --- | --- | --- | --- | --- |
+| Avant | 6 | `00F6` | `0D64` | absent, crash |
+| Après | 0 | `0022` | `0D64` | absent, non utilisé |
+
+Les journaux de socom.cc concordent : l’invité était passé d’une lance (`0200`) à l’arme `001C` dans le
+hall, et l’hôte n’avait porté que des armes en une partie. L’essai sous Windows reste à faire.
+
+Le client met maintenant à jour sa ligne et l’apparence qu’il annonce. L’apparence enregistrée d’un
+figurant suit aussi ses changements, sans option : l’hôte voit la bonne arme au camp. Le rechargement
+du modèle du figurant dans le hall reste lié à `-EquipementFigurants`.

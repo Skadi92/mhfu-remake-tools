@@ -1,7 +1,7 @@
 # MHForever Hall · Diagnostic socom.cc · Windows
 
 Ce kit pour Freedom Unite Europe (ULES01213 v1.01) compile la révision
-`6f0f5b8` de `Skadi92/MHForever`. Elle intègre la branche `main`
+`4d4a7ed` de `Skadi92/MHForever`. Elle intègre la branche `main`
 synchronisée sur Mango à la révision `0f4fe67` (0.17.1), avec le hall étendu
 et les correctifs de diagnostic. Elle s’installe à côté de la version jouable.
 
@@ -34,4 +34,8 @@ Pour vérifier l’équipement, refaites un essai à part avec
 pendant que l’autre joueur apparaît comme figurant.
 
 Le diagnostic ne remplace ni les sauvegardes ni l’installation existante.
-Le crash Windows observé sur socom.cc reste à reproduire sur cette révision.
+Le crash de l’invité à `0x00000150` a été reproduit et corrigé sous Linux (voir
+`DEPARTURE.md`). Les deux joueurs doivent compiler cette révision. Pour le vérifier
+sur socom.cc : l’invité entre dans le hall avec une arme en deux parties (lance,
+épée et bouclier, lames doubles, lancecanon ou arc), passe à une grande épée au
+coffre du hall, puis rejoint la quête et part.
